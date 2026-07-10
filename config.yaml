@@ -1,0 +1,43 @@
+# Nosana VLM Integration Configuration
+
+# =====================================================================
+# VLM Settings (Nosana Node)
+# =====================================================================
+# The URL of the running Nosana node (e.g. from the dashboard or local).
+# Defaults to your local container endpoint.
+nosana_node_url: "http://localhost:11434"
+
+# The VLM model name running on the node.
+model_name: "llava"
+
+# API Key (If authentication is required on your proxy/gateway)
+api_key: ""
+
+# =====================================================================
+# MQTT Broker Settings
+# =====================================================================
+mqtt:
+  enabled: true
+  broker: "localhost"
+  port: 1884
+  username: "tapway-mqtt"
+  password: "T@pw4yMQTT"
+  client_id: "nosana_vlm_bridge"
+  
+  # Topic to subscribe to (raw events with base64 image frames)
+  input_topic: "tapway/raw_event/metadata/#"
+  
+  # Topic to publish VLM analysis responses
+  output_topic: "vlm/response"
+
+# =====================================================================
+# VLM Task / Use Case Settings
+# =====================================================================
+# Active task configuration. Options: "lorry_container" or "safety_compliance"
+active_task: "lorry_container"
+
+tasks:
+
+  lorry_container:
+    vlm_prompt: "Scan the image for any lorry or shipping container. Extract and identify: 1. Container ID / Serial Code (usually 4 letters + 7 digits, like ABCD 123456-7), 2. Container Color, 3. Door Status (Open or Closed), 4. Lorry Plate Number, 5. Container Size (20ft, 40ft, etc.). Provide the results in a clean structured format."
+    system_prompt: "You are a logistics logistics AI assistant. Extract container details, color, plate number, size, and door status from the image."

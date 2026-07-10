@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  vlm-ollama:
+    image: docker.io/ollama/ollama:latest
+    container_name: nosana-vlm-local
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_storage:/root/.ollama
+    # GPU support (optional: comment out if running purely on CPU)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Automatically serve and pre-pull the LLaVA vision model
+    entrypoint: >
+      /bin/sh -c "ollama serve & sleep 5 && ollama pull llava && wait"
+
+volumes:
+  ollama_storage:
